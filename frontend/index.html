@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Adaptive Fitness Recommendation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page-bg">
+      <div class="container">
+        <aside class="side-panel">
+          <div class="logo">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="24" height="24" rx="6" fill="#2563EB"/>
+              <path d="M7 13c1-2 3-3 5-3s4 1 5 3" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h1>Adaptive Fitness</h1>
+          </div>
+          <p class="lead">Personalized, simple fitness plans generated from your inputs. No account needed.</p>
+          <ul class="benefits">
+            <li>Quick recommendations</li>
+            <li>Adaptive plans</li>
+            <li>Health-aware</li>
+          </ul>
+        </aside>
+
+        <section class="card">
+          <form id="recommendation-form" class="form-grid">
+            <div class="row">
+              <div class="field">
+                <label for="age">Age</label>
+                <input id="age" name="age" type="number" min="12" max="100" required />
+              </div>
+              <div class="field">
+                <label for="sex">Sex</label>
+                <select id="sex" name="sex">
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="heightCm">Height (cm)</label>
+                <input id="heightCm" name="heightCm" type="number" min="100" max="250" required />
+              </div>
+              <div class="field">
+                <label for="weightKg">Weight (kg)</label>
+                <input id="weightKg" name="weightKg" type="number" min="30" max="200" required />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="activityLevel">Activity Level</label>
+                <select id="activityLevel" name="activityLevel">
+                  <option value="low">Low</option>
+                  <option value="moderate">Moderate</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="healthGoal">Health Goal</label>
+                <select id="healthGoal" name="healthGoal">
+                  <option value="weight_loss">Weight Loss</option>
+                  <option value="muscle_gain">Muscle Gain</option>
+                  <option value="endurance">Endurance</option>
+                  <option value="flexibility">Flexibility</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="conditions">
+              <legend>Existing Conditions (optional)</legend>
+              <label><input type="checkbox" name="existingConditions" value="hypertension" /> Hypertension</label>
+              <label><input type="checkbox" name="existingConditions" value="diabetes" /> Diabetes</label>
+              <label><input type="checkbox" name="existingConditions" value="back_pain" /> Back Pain</label>
+              <label><input type="checkbox" name="existingConditions" value="cardiac" /> Cardiac Condition</label>
+            </fieldset>
+
+            <div class="actions">
+              <button class="btn primary" type="submit">Get Recommendation</button>
+              <button class="btn ghost" type="button" id="reset-btn">Reset</button>
+            </div>
+          </form>
+
+          <div id="error-box" class="error hidden"></div>
+          <div id="result-box" class="result hidden"></div>
+        </section>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
